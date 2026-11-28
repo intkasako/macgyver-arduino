@@ -64,18 +64,24 @@ Full parts list in [`docs/lista_de_pecas.csv`](docs/lista_de_pecas.csv) (exporte
 | D4 | Tilt sensor | Digital input |
 | D5 | Ultrasonic sensor | Distance |
 | D6 | Servo | Level indicator |
-| D7 | LED | Signaling |
+| D7 | Red LED | Signaling |
 | D8 | Button 3 | Answer |
 | D9 | Button 2 | Answer |
 | D10 | Button 1 | Answer |
-| D11 | Hit LED | Signaling |
-| D12 | Game-running LED | Signaling |
+| D11 | Green LED (hit) | Signaling |
+| D12 | Yellow LED (game running) | Signaling |
 | D13 | Buzzer | Sound via Timer2 |
 | SDA and SCL | I2C LCD | Display |
 
 ![Circuit in Tinkercad](docs/circuito.png)
 
-The schematic is available as a PDF in [`docs/esquematico.pdf`](docs/esquematico.pdf).
+### Schematic
+
+![Schematic, sheet 1](docs/esquematico-1.png)
+
+![Schematic, sheet 2](docs/esquematico-2.png)
+
+The schematic is also available as a [PDF](docs/esquematico.pdf).
 
 ## How to run
 

@@ -64,18 +64,24 @@ Lista completa em [`docs/lista_de_pecas.csv`](docs/lista_de_pecas.csv).
 | D4 | Sensor de inclinação | Entrada digital |
 | D5 | Sensor ultrassônico | Distância |
 | D6 | Servo | Indicador da fase |
-| D7 | LED | Sinalização |
+| D7 | LED vermelho | Sinalização |
 | D8 | Botão 3 | Resposta |
 | D9 | Botão 2 | Resposta |
 | D10 | Botão 1 | Resposta |
-| D11 | LED de acerto | Sinalização |
-| D12 | LED de partida rodando | Sinalização |
+| D11 | LED verde (acerto) | Sinalização |
+| D12 | LED amarelo (partida rodando) | Sinalização |
 | D13 | Buzzer | Som via Timer2 |
 | SDA e SCL | LCD I2C | Display |
 
 ![Circuito no Tinkercad](docs/circuito.png)
 
-O esquemático em PDF está em [`docs/esquematico.pdf`](docs/esquematico.pdf).
+### Esquemático
+
+![Esquemático, folha 1](docs/esquematico-1.png)
+
+![Esquemático, folha 2](docs/esquematico-2.png)
+
+O esquemático também está disponível em [PDF](docs/esquematico.pdf).
 
 ## Como rodar
 
