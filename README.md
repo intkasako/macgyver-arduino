@@ -94,6 +94,6 @@ The schematic is also available as a [PDF](docs/esquematico.pdf).
 Group project for the Embedded Systems course, SENAI CIMATEC.
 
 - Henri Salarolli Santana ([@intkasako](https://github.com/intkasako))
-- Luiz Fernando Cunha
+- Luiz Fernando Cunha ([@Luizinho-Com-Z](https://github.com/Luizinho-Com-Z))
 
 <!-- Add the other group members here -->

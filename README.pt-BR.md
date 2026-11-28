@@ -94,6 +94,6 @@ O esquemático também está disponível em [PDF](docs/esquematico.pdf).
 Trabalho em grupo da disciplina de Sistemas Embarcados, SENAI CIMATEC.
 
 - Henri Salarolli Santana ([@intkasako](https://github.com/intkasako))
-- Luiz Fernando Cunha
+- Luiz Fernando Cunha ([@Luizinho-Com-Z](https://github.com/Luizinho-Com-Z))
 
 <!-- Adicione aqui os demais colegas do grupo -->
