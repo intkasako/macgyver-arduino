@@ -1,0 +1,9 @@
+# Arduino IDE
+build/
+*.elf
+*.hex
+*.bin
+
+# Sistema
+.DS_Store
+Thumbs.db
