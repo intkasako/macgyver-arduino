@@ -1,91 +1,93 @@
-# MacGyver: Missão Código Vermelho
+# MacGyver: Code Red Mission
 
-Jogo de reflexo e coordenação feito em Arduino Uno e simulado no Tinkercad, desenvolvido em grupo para a disciplina de Sistemas Embarcados (SENAI CIMATEC). O jogador precisa "desarmar" módulos: a cada passo, o LCD pede uma ação (ajustar um potenciômetro, mudar a luz, a temperatura ou a distância, inclinar o sensor ou apertar um botão) e o tempo da fase está correndo.
+English | [Português (Brasil)](README.pt-BR.md)
 
-<!-- Para adicionar a demonstração, coloque docs/demo.gif e descomente a linha abaixo -->
-<!-- ![Demonstração do jogo](docs/demo.gif) -->
+A reflex and coordination game built on an Arduino Uno and simulated in Tinkercad, developed as a group project for the Embedded Systems course at SENAI CIMATEC. The player has to "defuse" modules: at each step the LCD shows a command (adjust a potentiometer, change the light, temperature or distance, tilt the sensor or press a button) while the level timer is running.
 
-<!-- Para adicionar a simulação, cole aqui o link compartilhável do Tinkercad -->
+<!-- To add the demo, put docs/demo.gif in the repo and uncomment the line below -->
+<!-- ![Game demo](docs/demo.gif) -->
 
-## Como o jogo funciona
+<!-- To add the simulation, paste the shareable Tinkercad link here -->
 
-| Fase | Passos | Tempo | Posição do servo |
-|------|--------|-------|------------------|
+## How the game works
+
+| Level | Steps | Time limit | Servo position |
+|-------|-------|------------|----------------|
 | 1 | 4 | 10 s | 50° |
 | 2 | 6 | 15 s | 100° |
 | 3 | 8 | 20 s | 150° |
 
-- O botão **Start** (D2) inicia e reinicia a partida. Cada partida sorteia uma nova sequência de módulos.
-- Em cada passo, o LCD 16x2 mostra o comando e o tempo restante. Exemplos: `POT1 -> 45%`, `LUZ -> 120`, `TEMP -> 25C`, `DIST -> 100cm`, `INCLINE AGORA`, `APERTE B2`.
-- O jogador vence o passo ao colocar o sensor correspondente dentro da tolerância do valor pedido. O buzzer e os LEDs sinalizam acerto, fase concluída e falha.
-- Se o tempo acaba, a partida termina e o LCD mostra `B5 - REINICIAR`.
-- Ao concluir as 3 fases, o jogo mostra o tempo total e guarda o recorde da sessão.
+- The **Start** button (D2) starts and restarts the game. Each game draws a new random sequence of modules.
+- At each step, the 16x2 LCD shows the command and the remaining time. Examples: `POT1 -> 45%`, `LUZ -> 120`, `TEMP -> 25C`, `DIST -> 100cm`, `INCLINE AGORA`, `APERTE B2`. The on-screen text is in Portuguese.
+- A step is cleared when the matching sensor is brought within tolerance of the requested value. The buzzer and the LEDs signal a hit, a completed level and a failure.
+- If time runs out, the game ends and the LCD shows `B5 - REINICIAR` (press B5 to restart).
+- After the 3 levels, the game shows the total time and keeps the best time of the session.
 
-Os módulos sorteados por passo são: potenciômetros, fotossensor, temperatura, distância, inclinação e botões. Nas fases 1 e 2 os módulos não se repetem, e na fase 3 podem se repetir.
+The modules drawn at each step are: potentiometers, light sensor, temperature, distance, tilt and buttons. In levels 1 and 2 modules do not repeat; in level 3 they can.
 
-## Destaque técnico: Timer2 em modo CTC
+## Technical highlight: Timer2 in CTC mode
 
-O cronômetro das fases e o som do buzzer rodam em uma interrupção do **Timer2**, configurada em modo CTC para disparar a cada 1 ms (16 MHz com prescaler 64 gera 250 kHz, e 250 contagens de 4 µs formam 1 ms). Como a função `tone()` também usa o Timer2, o buzzer foi controlado direto na interrupção, invertendo o pino 13. Os outros timers já estavam em uso (por exemplo, pela biblioteca `Servo`).
+The level countdown and the buzzer sound run in a **Timer2** interrupt configured in CTC mode to fire every 1 ms (16 MHz with a prescaler of 64 gives 250 kHz, and 250 counts of 4 µs make 1 ms). Because `tone()` also uses Timer2, the buzzer is driven directly inside the interrupt by toggling pin 13. The other timers were already in use (for example, by the `Servo` library).
 
-Os botões usam interrupções externas e de mudança de pino, para que um aperto nunca seja perdido enquanto o jogo lê os sensores.
+Buttons use external and pin-change interrupts, so a press is never missed while the game is reading the sensors.
 
 ## Hardware
 
-Lista completa em [`docs/lista_de_pecas.csv`](docs/lista_de_pecas.csv).
+Full parts list in [`docs/lista_de_pecas.csv`](docs/lista_de_pecas.csv) (exported from Tinkercad, in Portuguese).
 
-| Componente | Qtd |
-|------------|-----|
+| Component | Qty |
+|-----------|-----|
 | Arduino Uno R3 | 1 |
-| Potenciômetro 250 kΩ | 2 |
-| Sensor de temperatura TMP36 | 1 |
-| Sensor de distância ultrassônico (PING) | 1 |
-| Sensor de inclinação | 1 |
-| Fotossensor (listado como Fotodiodo no Tinkercad) | 1 |
-| Botão | 5 |
-| LED (vermelho, verde e amarelo) | 3 |
-| Micro servo posicional | 1 |
-| Display LCD 16x2 I2C (PCF8574, endereço 0x20) | 1 |
+| 250 kΩ potentiometer | 2 |
+| TMP36 temperature sensor | 1 |
+| Ultrasonic distance sensor (PING) | 1 |
+| Tilt sensor | 1 |
+| Light sensor (listed as a photodiode in Tinkercad) | 1 |
+| Push button | 5 |
+| LED (red, green and yellow) | 3 |
+| Positional micro servo | 1 |
+| 16x2 I2C LCD (PCF8574, address 0x20) | 1 |
 | Piezo (buzzer) | 1 |
-| Resistores (10 kΩ x7, 330 Ω x2, 150 Ω x1) | 10 |
-| Placas de ensaio | 2 |
+| Resistors (10 kΩ x7, 330 Ω x2, 150 Ω x1) | 10 |
+| Breadboards | 2 |
 
-### Mapa de pinos
+### Pin map
 
-| Pino | Componente | Função |
-|------|------------|--------|
-| A0 | Potenciômetro 1 | Entrada analógica |
-| A1 | Potenciômetro 2 | Entrada analógica |
-| A2 | TMP36 | Temperatura |
-| A3 | Fotossensor | Luminosidade |
-| D2 | Botão Start | Iniciar e reiniciar |
-| D3 | Botão 4 | Resposta |
-| D4 | Sensor de inclinação | Entrada digital |
-| D5 | Sensor ultrassônico | Distância |
-| D6 | Servo | Indicador da fase |
-| D7 | LED | Sinalização |
-| D8 | Botão 3 | Resposta |
-| D9 | Botão 2 | Resposta |
-| D10 | Botão 1 | Resposta |
-| D11 | LED de acerto | Sinalização |
-| D12 | LED de partida rodando | Sinalização |
-| D13 | Buzzer | Som via Timer2 |
-| SDA e SCL | LCD I2C | Display |
+| Pin | Component | Function |
+|-----|-----------|----------|
+| A0 | Potentiometer 1 | Analog input |
+| A1 | Potentiometer 2 | Analog input |
+| A2 | TMP36 | Temperature |
+| A3 | Light sensor | Brightness |
+| D2 | Start button | Start and restart |
+| D3 | Button 4 | Answer |
+| D4 | Tilt sensor | Digital input |
+| D5 | Ultrasonic sensor | Distance |
+| D6 | Servo | Level indicator |
+| D7 | LED | Signaling |
+| D8 | Button 3 | Answer |
+| D9 | Button 2 | Answer |
+| D10 | Button 1 | Answer |
+| D11 | Hit LED | Signaling |
+| D12 | Game-running LED | Signaling |
+| D13 | Buzzer | Sound via Timer2 |
+| SDA and SCL | I2C LCD | Display |
 
-![Circuito no Tinkercad](docs/circuito.png)
+![Circuit in Tinkercad](docs/circuito.png)
 
-O esquemático em PDF está em [`docs/esquematico.pdf`](docs/esquematico.pdf).
+The schematic is available as a PDF in [`docs/esquematico.pdf`](docs/esquematico.pdf).
 
-## Como rodar
+## How to run
 
-**No Tinkercad:** abra o projeto, cole o código do arquivo `.ino` no editor de código e clique em *Iniciar simulação*.
+**In Tinkercad:** open the project, paste the code from the `.ino` file into the code editor and click *Start Simulation*.
 
-**Na Arduino IDE:** abra `src/macgyver_codigo_vermelho/macgyver_codigo_vermelho.ino`, instale a biblioteca `LiquidCrystal I2C` (a `Servo` já vem com a IDE) e carregue em um Arduino Uno com os componentes ligados conforme o mapa de pinos.
+**In the Arduino IDE:** open `src/macgyver_codigo_vermelho/macgyver_codigo_vermelho.ino`, install the `LiquidCrystal I2C` library (`Servo` ships with the IDE) and upload it to an Arduino Uno wired according to the pin map.
 
-## Autoria
+## Authors
 
-Trabalho em grupo da disciplina de Sistemas Embarcados, SENAI CIMATEC.
+Group project for the Embedded Systems course, SENAI CIMATEC.
 
 - Henri Salarolli Santana ([@intkasako](https://github.com/intkasako))
 - Luiz Fernando Cunha
 
-<!-- Adicione aqui os demais colegas do grupo -->
+<!-- Add the other group members here -->
